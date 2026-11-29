@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLI TYPING ARENA - Practice. Play. Improve.</title>
+<meta name="theme-color" content="#05060d">
+<meta name="description" content="OLI TYPING ARENA - a free gaming-style typing practice app with games, custom text practice and offline support.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+<div class="bg-fx" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="grid-floor"></div></div>
+
+<!-- ============ LOGIN ============ -->
+<main id="loginScreen" class="login">
+  <div class="login-card glass">
+    <div class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="72" height="72"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d4ff"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><rect x="4" y="12" width="56" height="40" rx="9" fill="none" stroke="url(#lg1)" stroke-width="4"/><path d="M14 24h6M26 24h6M38 24h6M50 24h0M14 32h6M26 32h6M38 32h6M50 32h0" stroke="url(#lg1)" stroke-width="4" stroke-linecap="round"/><path d="M20 43h24" stroke="url(#lg1)" stroke-width="4" stroke-linecap="round"/></svg>
+    </div>
+    <h1 class="title-glow">OLI TYPING ARENA</h1>
+    <p class="tagline">Practice. Play. Improve.</p>
+    <form id="loginForm" autocomplete="off" novalidate>
+      <label for="playerName">PLAYER NAME</label>
+      <input id="playerName" type="text" maxlength="20" placeholder="Enter your name" autocomplete="off" spellcheck="false">
+      <p id="loginError" class="error-text" hidden>Please enter your name to continue.</p>
+      <button type="submit" id="enterBtn" class="btn btn-primary btn-xl">ENTER ARENA</button>
+    </form>
+    <p class="hint">Your name and progress are saved only on this computer.</p>
+  </div>
+</main>
+
+<!-- ============ APP ============ -->
+<div id="app" class="app" hidden>
+  <aside class="sidebar glass">
+    <div class="brand"><span class="brand-dot"></span><div><b>OLI TYPING</b><b class="grad">ARENA</b></div></div>
+    <nav class="nav">
+      <button class="nav-btn" data-go="dashboard"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></button>
+      <button class="nav-btn" data-go="practice"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Practice</span></button>
+      <button class="nav-btn" data-go="games"><svg viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.3 6.4A3 3 0 0 0 4.4 18c1 0 1.8-.5 2.4-1.3L8 15h8l1.2 1.7c.6.8 1.4 1.3 2.4 1.3a3 3 0 0 0 2.9-3.4l-1.3-6.4A4 4 0 0 0 17.3 5z"/></svg><span>Games</span></button>
+      <button class="nav-btn" data-go="custom"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Custom Text</span></button>
+      <button class="nav-btn" data-go="results"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>My Results</span></button>
+      <button class="nav-btn" data-go="settings"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Settings</span></button>
+    </nav>
+    <div class="sb-bottom">
+      <button class="btn btn-ghost install-btn" hidden>⬇ Install App</button>
+      <div class="player-chip"><span class="avatar" id="sbAvatar">P</span><div><small>PLAYER</small><b id="sbPlayerName">Player</b></div></div>
+      <button class="link-btn" id="logoutBtn">Switch player</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h2 id="topTitle">Dashboard</h2>
+      <div class="top-actions">
+        <button class="btn btn-ghost install-btn" hidden>⬇ Install</button>
+        <span id="onlineBadge" class="badge">ONLINE</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view" hidden>
+        <div class="hero glass">
+          <div>
+            <p class="eyebrow" id="greetLine">WELCOME</p>
+            <h2 id="welcomeName">Welcome, Player!</h2>
+            <p class="muted" id="welcomeSub">Ready for today's practice?</p>
+          </div>
+          <button class="btn btn-primary btn-lg" data-go="practice">QUICK START ▸</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat glass"><span>PRACTICE TIME</span><b id="stTime">0m</b></div>
+          <div class="stat glass"><span>AVERAGE WPM</span><b id="stAvg">0</b></div>
+          <div class="stat glass"><span>BEST WPM</span><b id="stBest">0</b></div>
+          <div class="stat glass"><span>ACCURACY</span><b id="stAcc">0%</b></div>
+          <div class="stat glass"><span>GAMES PLAYED</span><b id="stGames">0</b></div>
+          <div class="stat glass"><span>TOTAL SCORE</span><b id="stScore">0</b></div>
+        </div>
+
+        <h3 class="section-title">CHOOSE YOUR MODE</h3>
+        <div class="nav-cards">
+          <button class="navcard glass c1" data-go="practice"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><b>Typing Practice</b><small>Levels &amp; timed sessions</small></button>
+          <button class="navcard glass c2" data-go="games"><svg viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.3 6.4A3 3 0 0 0 4.4 18c1 0 1.8-.5 2.4-1.3L8 15h8l1.2 1.7c.6.8 1.4 1.3 2.4 1.3a3 3 0 0 0 2.9-3.4l-1.3-6.4A4 4 0 0 0 17.3 5z"/></svg><b>Typing Games</b><small>4 exciting games</small></button>
+          <button class="navcard glass c3" data-go="custom"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><b>Custom Text</b><small>Practice your teacher's text</small></button>
+          <button class="navcard glass c4" data-go="results"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>My Results</b><small>Charts &amp; history</small></button>
+          <button class="navcard glass c5" data-go="settings"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><b>Settings</b><small>Sound, theme, font</small></button>
+        </div>
+
+        <h3 class="section-title">DAILY PRACTICE</h3>
+        <div class="panel glass daily">
+          <div class="daily-nums">
+            <div><span>TODAY</span><b id="dayToday">0m</b></div>
+            <div><span>SESSIONS TODAY</span><b id="daySessions">0</b></div>
+            <div><span>BEST WPM TODAY</span><b id="dayBest">0</b></div>
+            <div><span>DAY STREAK</span><b id="dayStreak">0</b></div>
+          </div>
+          <div id="weekChart" class="chart"></div>
+        </div>
+      </section>
+
+      <!-- PRACTICE -->
+      <section id="view-practice" class="view" hidden>
+        <div id="practiceSetup" class="panel glass setup">
+          <h3>TYPING PRACTICE</h3>
+          <p class="muted">Choose a level and a time. The timer starts when you press your first key.</p>
+          <label class="lbl">LEVEL</label>
+          <div class="seg" id="levelSeg">
+            <button data-level="beginner" class="active">Beginner</button>
+            <button data-level="intermediate">Intermediate</button>
+            <button data-level="advanced">Advanced</button>
+          </div>
+          <label class="lbl">DURATION</label>
+          <div class="chips" id="minChips">
+            <button data-mins="1" class="active">1 min</button>
+            <button data-mins="2">2 min</button>
+            <button data-mins="5">5 min</button>
+            <button data-mins="10">10 min</button>
+            <button data-mins="15">15 min</button>
+          </div>
+          <button id="startPractice" class="btn btn-primary btn-xl">START PRACTICE</button>
+        </div>
+
+        <div id="practiceRun" hidden>
+          <div class="hud">
+            <div class="hud-item"><span>WPM</span><b id="pWpm">0</b></div>
+            <div class="hud-item"><span>ACCURACY</span><b id="pAcc">100%</b></div>
+            <div class="hud-item good"><span>CORRECT</span><b id="pCorrect">0</b></div>
+            <div class="hud-item bad"><span>INCORRECT</span><b id="pWrong">0</b></div>
+            <div class="hud-item"><span>TIME LEFT</span><b id="pTime">1:00</b></div>
+          </div>
+          <div class="bar"><i id="pBar"></i></div>
+          <div class="type-box glass" id="pBox">
+            <div class="type-text" id="pText"></div>
+            <textarea id="pInput" class="type-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Typing area"></textarea>
+            <div class="focus-hint">Click here and start typing…</div>
+          </div>
+          <div class="row-btns">
+            <button id="pStop" class="btn btn-ghost">■ Stop &amp; Finish</button>
+            <button id="pRestart" class="btn btn-ghost">↻ New Text</button>
+            <span class="muted small">Timer starts at your first key.</span>
+          </div>
+        </div>
+
+        <div id="practiceResult" class="panel glass result" hidden>
+          <p class="eyebrow" id="prBadge">SESSION COMPLETE</p>
+          <h3 id="prTitle">Great job!</h3>
+          <div class="res-grid">
+            <div><span>WPM</span><b id="prWpm">0</b></div>
+            <div><span>ACCURACY</span><b id="prAcc">0%</b></div>
+            <div><span>CORRECT</span><b id="prCorrect">0</b></div>
+            <div><span>INCORRECT</span><b id="prWrong">0</b></div>
+            <div><span>TOTAL MISTAKES</span><b id="prMist">0</b></div>
+            <div><span>TIME</span><b id="prTime">0:00</b></div>
+          </div>
+          <p class="muted" id="prMsg"></p>
+          <div class="row-btns">
+            <button id="prAgain" class="btn btn-primary">TRY AGAIN</button>
+            <button id="prChange" class="btn btn-ghost">Change Settings</button>
+            <button class="btn btn-ghost" data-go="dashboard">Dashboard</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUSTOM -->
+      <section id="view-custom" class="view" hidden>
+        <div id="customEditor" class="panel glass setup wide">
+          <h3>CUSTOM TEXT PRACTICE</h3>
+          <p class="muted">Paste the exact text from your teacher (you can paste from MS Word) and practice it.</p>
+          <textarea id="customText" class="custom-area" placeholder="Paste or type your text here…" spellcheck="false"></textarea>
+          <div class="opts">
+            <label class="check"><input type="checkbox" id="optSpace" checked><span>Treat line breaks as spaces</span></label>
+            <label class="check"><input type="checkbox" id="optQuotes" checked><span>Convert fancy quotes &amp; dashes to normal keys</span></label>
+          </div>
+          <p class="muted small" id="customCount">0 characters · 0 words</p>
+          <p class="error-text" id="customError" hidden>Please paste or type some text first (at least 5 characters).</p>
+          <div class="row-btns">
+            <button id="customStart" class="btn btn-primary btn-lg">START TYPING</button>
+            <button id="customPaste" class="btn btn-ghost">📋 Paste from clipboard</button>
+            <button id="customClear" class="btn btn-ghost">Clear</button>
+          </div>
+        </div>
+
+        <div id="customRun" hidden>
+          <div class="hud">
+            <div class="hud-item"><span>WPM</span><b id="cWpm">0</b></div>
+            <div class="hud-item"><span>ACCURACY</span><b id="cAcc">100%</b></div>
+            <div class="hud-item good"><span>CORRECT</span><b id="cCorrect">0</b></div>
+            <div class="hud-item bad"><span>INCORRECT</span><b id="cWrong">0</b></div>
+            <div class="hud-item warn"><span>MISSING</span><b id="cMissing">0</b></div>
+            <div class="hud-item"><span>TIME</span><b id="cTime">0:00</b></div>
+          </div>
+          <div class="bar"><i id="cBar"></i></div>
+          <div class="type-box glass" id="cBox">
+            <div class="type-text" id="cText"></div>
+            <textarea id="cInput" class="type-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Typing area"></textarea>
+            <div class="focus-hint">Click here and start typing…</div>
+          </div>
+          <div class="row-btns">
+            <button id="cFinish" class="btn btn-primary">✔ Finish &amp; Compare</button>
+            <button id="cRestart" class="btn btn-ghost">↻ Restart</button>
+            <button id="cEdit" class="btn btn-ghost">✎ Edit Text</button>
+          </div>
+        </div>
+
+        <div id="customResult" class="panel glass result wide" hidden>
+          <p class="eyebrow">COMPARISON</p>
+          <h3>Your typing vs. the original</h3>
+          <div class="res-grid">
+            <div><span>WPM</span><b id="crWpm">0</b></div>
+            <div><span>ACCURACY</span><b id="crAcc">0%</b></div>
+            <div class="good"><span>CORRECT</span><b id="crCorrect">0</b></div>
+            <div class="bad"><span>INCORRECT</span><b id="crWrong">0</b></div>
+            <div class="warn"><span>MISSING</span><b id="crMissing">0</b></div>
+            <div><span>TIME</span><b id="crTime">0:00</b></div>
+          </div>
+          <div class="legend"><span class="lg ok">Correct</span><span class="lg bad">Wrong</span><span class="lg miss">Missing (not typed)</span></div>
+          <div class="compare" id="crCompare"></div>
+          <h4>Words to practice</h4>
+          <div id="crWords" class="word-list"></div>
+          <div class="row-btns">
+            <button id="crAgain" class="btn btn-primary">TRY AGAIN</button>
+            <button id="crEdit" class="btn btn-ghost">Edit Text</button>
+            <button class="btn btn-ghost" data-go="dashboard">Dashboard</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAMES MENU -->
+      <section id="view-games" class="view" hidden>
+        <h3 class="section-title">TYPING GAMES</h3>
+        <div id="gamesGrid" class="games-grid"></div>
+      </section>
+
+      <!-- GAME -->
+      <section id="view-game" class="view" hidden>
+        <div class="game-head">
+          <button class="btn btn-ghost" id="gBack">← Games</button>
+          <h2 id="gTitle">GAME</h2>
+          <div class="game-controls">
+            <button id="gPause" class="btn btn-ghost" disabled>❚❚ Pause</button>
+            <button id="gRestart" class="btn btn-ghost">↻ Restart</button>
+            <button id="gSound" class="btn btn-ghost">🔊 Sound: ON</button>
+          </div>
+        </div>
+        <div class="hud">
+          <div class="hud-item"><span>TIME</span><b id="gTime">1:00</b></div>
+          <div class="hud-item"><span>SCORE</span><b id="gScore">0</b></div>
+          <div class="hud-item good"><span>CORRECT</span><b id="gCorrect">0</b></div>
+          <div class="hud-item bad"><span>WRONG</span><b id="gWrong">0</b></div>
+          <div class="hud-item"><span id="gExtraLabel">LEVEL</span><b id="gExtra">1</b></div>
+          <div class="hud-item gold"><span>BEST</span><b id="gBest">0</b></div>
+        </div>
+        <div class="bar"><i id="gBar"></i></div>
+        <div class="stage glass" id="gStage">
+          <div id="gArena" class="arena"></div>
+          <div id="gOverlay" class="overlay"></div>
+        </div>
+        <div class="game-input-wrap">
+          <input id="gInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type here…" aria-label="Game typing input" disabled>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="view-results" class="view" hidden>
+        <div class="stat-grid">
+          <div class="stat glass"><span>SESSIONS</span><b id="rsSessions">0</b></div>
+          <div class="stat glass"><span>PRACTICE TIME</span><b id="rsTime">0m</b></div>
+          <div class="stat glass"><span>GAMES PLAYED</span><b id="rsGames">0</b></div>
+          <div class="stat glass"><span>BEST WPM</span><b id="rsBest">0</b></div>
+        </div>
+        <div class="two-col">
+          <div class="panel glass"><h4>WPM HISTORY</h4><div id="chartWpm" class="chart"></div></div>
+          <div class="panel glass"><h4>ACCURACY HISTORY</h4><div id="chartAcc" class="chart"></div></div>
+        </div>
+        <div class="two-col">
+          <div class="panel glass"><h4>PRACTICE MINUTES (LAST 7 DAYS)</h4><div id="chartDaily" class="chart"></div></div>
+          <div class="panel glass"><h4>BEST GAME SCORES</h4><div id="bestScores" class="best-list"></div></div>
+        </div>
+        <div class="panel glass">
+          <div class="table-head"><h4>PREVIOUS SESSIONS</h4>
+            <div class="chips small" id="filterChips">
+              <button data-filter="all" class="active">All</button><button data-filter="practice">Practice</button><button data-filter="custom">Custom</button><button data-filter="game">Games</button>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Type</th><th>WPM</th><th>Accuracy</th><th>Time</th><th>Score</th></tr></thead><tbody id="sessionBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view" hidden>
+        <div class="panel glass setup wide">
+          <h3>SETTINGS</h3>
+          <div class="set-row"><div><b>Player name</b><small>Shown on your dashboard</small></div>
+            <div class="inline"><input id="setName" type="text" maxlength="20" spellcheck="false"><button id="saveName" class="btn btn-primary">Save</button></div></div>
+          <div class="set-row"><div><b>Sound effects</b><small>Game sounds (correct, wrong, win)</small></div>
+            <label class="switch"><input type="checkbox" id="setSound"><span></span></label></div>
+          <div class="set-row"><div><b>Keyboard sound</b><small>Click sound while typing</small></div>
+            <label class="switch"><input type="checkbox" id="setKeySound"><span></span></label></div>
+          <div class="set-row"><div><b>Dark theme</b><small>Turn off for a light look</small></div>
+            <label class="switch"><input type="checkbox" id="setTheme"><span></span></label></div>
+          <div class="set-row col"><div><b>Typing font size: <span id="fontVal">24</span>px</b><small>Used in practice and custom text</small></div>
+            <input type="range" id="setFont" min="16" max="40" step="2">
+            <div class="font-preview" id="fontPreview">The quick brown fox jumps over the lazy dog.</div></div>
+          <div class="set-row"><div><b>Reset statistics</b><small>Deletes all sessions, scores and high scores</small></div>
+            <button id="resetStats" class="btn btn-danger">Reset</button></div>
+          <div class="set-row col"><div><b>Install as app</b><small>Chrome / Edge: click the install icon in the address bar, or the button below when available. Or open the browser menu → "Install OLI TYPING ARENA".</small></div>
+            <button class="btn btn-primary install-btn" hidden>⬇ Install App</button>
+            <small class="muted" id="installNote"></small></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal" hidden><div class="modal-card glass"><p id="modalMsg"></p><div class="row-btns"><button id="modalYes" class="btn btn-danger">Yes</button><button id="modalNo" class="btn btn-ghost">Cancel</button></div></div></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
